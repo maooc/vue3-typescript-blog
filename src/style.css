@@ -2,11 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-primary: #2D5A4A;
+  --color-secondary: #4A7C6B;
+  --color-accent: #8FBC8F;
+  --color-background: #F8FAF9;
+  --color-card: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+}
+
+.dark {
+  --color-primary: #4A9B7F;
+  --color-secondary: #6BBFA3;
+  --color-accent: #8FBC8F;
+  --color-background: #1A1A1A;
+  --color-card: #2D2D2D;
+  --color-text-primary: #F9FAFB;
+  --color-text-secondary: #9CA3AF;
+  --color-border: #404040;
+}
+
 body {
   font-family: 'Georgia', serif;
-  background-color: #F8FAF9;
-  color: #1A1A1A;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .prose {
@@ -18,21 +41,34 @@ body {
 .prose h3 {
   font-family: 'system-ui', '-apple-system', sans-serif;
   font-weight: 700;
-  color: #1A1A1A;
+  color: var(--color-text-primary);
   margin-top: 1.5rem;
   margin-bottom: 1rem;
+  scroll-margin-top: 100px;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
 }
 
 .prose p {
   margin-bottom: 1rem;
+  color: var(--color-text-primary);
 }
 
 .prose code {
   font-family: 'Consolas', 'Monaco', monospace;
-  background-color: #F3F4F6;
+  background-color: var(--color-border);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-size: 0.875em;
+  color: var(--color-text-primary);
 }
 
 .prose pre {
@@ -48,4 +84,206 @@ body {
   background: none;
   padding: 0;
   color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose ul,
+.prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose li {
+  margin-bottom: 0.25rem;
+}
+
+.prose blockquote {
+  border-left: 4px solid var(--color-primary);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: var(--color-secondary);
+}
+
+.prose img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.prose th {
+  background-color: var(--color-background);
+  font-weight: 600;
+}
+
+/* 代码块容器样式 */
+.code-block-container {
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.code-block-container pre {
+  margin: 0;
+  border-radius: 0;
+}
+
+/* 代码高亮主题 - GitHub Dark 风格 */
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1rem;
+  color: #c9d1d9;
+  background: #1f2937;
+}
+
+.dark .hljs {
+  background: #111827;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #ff7b72;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #79c0ff;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #a5d6ff;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #d2a8ff;
+}
+
+.hljs-subst {
+  font-weight: normal;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #ffa657;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #7ee787;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #a5d6ff;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #79c0ff;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #ffa657;
+}
+
+.hljs-meta {
+  color: #8b949e;
+}
+
+.hljs-deletion {
+  background: #490202;
+}
+
+.hljs-addition {
+  background: #0f3d0f;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+/* 页面过渡动画 */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* 选中文字样式 */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
 }
